@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>GitHub · خدمة غير متوفرة مؤقتاً</title>
+    <!-- خط Inter مثل GitHub -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (لأيقونات GitHub وأيقونات إضافية) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0d1117;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #e6edf3;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 880px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* بطاقة GitHub الرئيسية */
+        .gh-card {
+            background: #161b22;
+            border-radius: 24px;
+            border: 1px solid #30363d;
+            padding: 2rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+
+        /* شعار GitHub – مثل صفحة الأخطاء الرسمية */
+        .github-header {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        .github-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #0d1117;
+            padding: 8px 20px;
+            border-radius: 60px;
+            border: 1px solid #30363d;
+        }
+        .github-logo i {
+            font-size: 32px;
+            color: #e6edf3;
+        }
+        .github-logo span {
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #f0f6fc;
+        }
+
+        /* شارة الحالة – مثل ملصق GitHub */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(210, 235, 255, 0.08);
+            border: 1px solid #3d444d;
+            border-radius: 40px;
+            padding: 6px 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #7d8590;
+            margin: 12px auto 24px;
+            width: fit-content;
+        }
+        .status-badge i {
+            color: #f85149;
+        }
+
+        /* إحصائيات بأسلوب GitHub */
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 32px;
+            margin: 32px 0 36px;
+        }
+        .stat-item {
+            background: #0d1117;
+            border-radius: 20px;
+            padding: 16px 28px;
+            min-width: 180px;
+            text-align: center;
+            border: 1px solid #30363d;
+            transition: all 0.2s;
+        }
+        .stat-number {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #58a6ff;
+            letter-spacing: 1px;
+            direction: ltr;
+            display: inline-block;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: #8b949e;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+        .stat-item i {
+            font-size: 1.6rem;
+            color: #a371f7;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        /* مربع التحذير – مثل رسائل الأخطاء في GitHub */
+        .error-box {
+            background: #0a0f17;
+            border-left: 4px solid #f85149;
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin: 28px 0 24px;
+        }
+        .error-box h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #ff7b72;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .error-box p {
+            color: #b1bac4;
+            margin-bottom: 8px;
+        }
+        .error-code {
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #6e7681;
+            margin-top: 12px;
+        }
+
+        /* شريط تقدم على طريقة GitHub */
+        .load-simulator {
+            margin: 28px auto 20px;
+            max-width: 360px;
+        }
+        .progress-track {
+            background: #21262d;
+            border-radius: 20px;
+            height: 6px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: linear-gradient(90deg, #3fb950, #a371f7);
+            width: 68%;
+            height: 100%;
+            border-radius: 20px;
+            animation: pulseWidth 2s infinite alternate ease;
+        }
+        @keyframes pulseWidth {
+            0% { width: 60%; }
+            100% { width: 84%; }
+        }
+        .retry-info {
+            font-size: 0.75rem;
+            color: #6e7681;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        /* أزرار GitHub */
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin: 28px 0 12px;
+        }
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid #3d444d;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #c9d1d9;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-ghost:hover {
+            background: #21262d;
+            border-color: #8b949e;
+            color: #ffffff;
+        }
+
+        /* تذييل GitHub */
+        .footer-note {
+            margin-top: 40px;
+            font-size: 0.7rem;
+            text-align: center;
+            border-top: 1px solid #21262d;
+            padding-top: 24px;
+            color: #6e7681;
+        }
+
+        @media (max-width: 650px) {
+            .gh-card {
+                padding: 1.5rem;
+            }
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            .error-box h2 {
+                font-size: 1.3rem;
+            }
+            .stats-row {
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="gh-card">
+        <!-- شعار GitHub -->
+        <div class="github-header">
+            <div class="github-logo">
+                <i class="fa-brands fa-github"></i>
+                <span>GitHub</span>
+            </div>
+        </div>
+
+        <div class="status-badge">
+            <i class="fa-solid fa-exclamation-triangle"></i> حالة الخدمة: ضغط هائل
+            <i class="fa-solid fa-microchip"></i>
+        </div>
+
+        <!-- الإحصائيات المطلوبة -->
+        <div class="stats-row">
+            <div class="stat-item">
+                <i class="fa-regular fa-eye"></i>
+                <span class="stat-number">360,000</span>
+                <div class="stat-label">إجمالي المشاهدات</div>
+            </div>
+            <div class="stat-item">
+                <i class="fa-solid fa-dollar-sign"></i>
+                <span class="stat-number">9,600</span>
+                <div class="stat-label">الأرباح المحققة (USD)</div>
+            </div>
+        </div>
+
+        <!-- رسالة الخطأ / عدم التوفر -->
+        <div class="error-box">
+            <h2><i class="fa-solid fa-server"></i> الخدمة غير متوفرة مؤقتاً</h2>
+            <p>زيادة مفاجئة في عدد الزيارات أدت إلى ضغط شديد على الخوادم. الفريق الهندسي يعمل على توسيع السعة وتحسين الاستقرار.</p>
+            <p><i class="fa-regular fa-clock"></i> العودة المتوقعة خلال ساعات · سيتم تعويض أي اشتراكات متأثرة تلقائياً.</p>
+            <div class="error-code">رمز الحالة: 503 · الخدمة غير متاحة حالياً بسبب التحميل الزائد</div>
+        </div>
+
+        <!-- محاكاة إعادة الاتصال (مثل صفحة GitHub أثناء الصيانة) -->
+        <div class="load-simulator">
+            <div class="progress-track">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="retry-info">
+                <i class="fa-solid fa-arrows-rotate"></i> محاولة إعادة الاتصال بالبنية التحتية ...
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-ghost" onclick="alert('سيتم إرسال إشعار فور عودة الخدمة. تابع @GitHubStatus.');">
+                <i class="fa-regular fa-bell"></i> إشعار عند العودة
+            </button>
+            <a href="https://wa.me/971544472016" class="btn-ghost" target="_blank">
+                <i class="fa-brands fa-whatsapp"></i> الدعم الفني
+            </a>
+        </div>
+
+        <div class="footer-note">
+            <i class="fa-regular fa-chart-line"></i> تم رفع سعة الخوادم بنسبة 300% · متوسط الطلبات وقت الذروة: 12k req/sec<br>
+            GitHub · نعتذر عن الإزعاج، سنعود قريباً.
+        </div>
+    </div>
+</div>
+<script>
+    // مجرد تأثير تحكم (اختياري)
+    console.log("صفحة عطل GitHub · خدمة غير متوفرة مؤقتاً");
+</script>
+</body>
+</html>
